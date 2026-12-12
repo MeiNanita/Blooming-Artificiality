@@ -5,4 +5,6 @@ ServerEvents.recipes(event => {
     .inputFluids(Fluid.of('minecraft:water', 1000))
     .duration(32)
     .EUt(30)
+
+    
 });

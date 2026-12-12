@@ -2,7 +2,7 @@ GTCEuStartupEvents.registry('gtceu:recipe_type', event => {
 
     event.create('primitive_chemical_reactor')
         .category('primitive')
-        .setMaxIOSize(3, 2, 3, 2)
+        .setMaxIOSize(2, 2, 3, 2)
         .setProgressBar(GuiTextures.PROGRESS_BAR_ARROW, FillDirection.LEFT_TO_RIGHT)
         .setSound(GTSoundEntries.CHEMICAL);
 
@@ -31,8 +31,10 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
             .where('P', Predicates.blocks(Block.getBlock('architects_palette:pipe')))
             .where(' ', Predicates.air())
             .build())
-        .workableCasingModel('gtceu:block/casings/gcym/industrial_steam_casing',
-        'gtceu:block/machines/brewery')
+        .workableCasingModel(
+            'gtceu:block/casings/gcym/industrial_steam_casing',
+            'gtceu:block/machines/brewery'
+        )
         .onWorking((machine) => {
             let { level, pos } = machine.self();
             if (level.clientSide) return;
@@ -67,7 +69,8 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
             level.server.runCommandSilent(`particle minecraft:campfire_cosy_smoke ${new_pos.x} ${new_pos.y} ${new_pos.z} 0.0 0.0725 0.0 1.0 0`);
 
             return true; // needs to return a boolean or it'll crash, true = machine can continue
-        })
+        });
+        /*
         .editableUI(
 			global.ui_builder({
 				group: 'primitive',
@@ -94,5 +97,6 @@ GTCEuStartupEvents.registry('gtceu:machine', event => {
 				],
 			})
 		);
+        */
 
 });

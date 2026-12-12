@@ -11,32 +11,32 @@ ServerEvents.recipes(event => {
         .itemOutputs(
             '2x kubejs:shredded_scrap_metal'
         )
-        .duration(512)
-        .EUt(GTValues.V[GTValues.ULV]);
+        .duration(64)
+        .EUt(GTValues.VH[GTValues.LV]);
 
     greg.forge_hammer('crush_scrap_plumbing')
         .itemInputs('kubejs:scrap_plumbing')
         .itemOutputs(
             '2x kubejs:shredded_scrap_plumbing'
         )
-        .duration(512)
-        .EUt(GTValues.V[GTValues.ULV]);
+        .duration(64)
+        .EUt(GTValues.VH[GTValues.LV]);
 
     greg.forge_hammer('crush_scrap_cable')
         .itemInputs('kubejs:scrap_cable')
         .itemOutputs(
             '2x kubejs:shredded_scrap_cable'
         )
-        .duration(512)
-        .EUt(GTValues.V[GTValues.ULV]);
+        .duration(64)
+        .EUt(GTValues.VH[GTValues.LV]);
 
     greg.forge_hammer('crush_scrap_electronics')
         .itemInputs('kubejs:scrap_electronics')
         .itemOutputs(
             '2x kubejs:shredded_scrap_electronics'
         )
-        .duration(512)
-        .EUt(GTValues.V[GTValues.ULV]);
+        .duration(64)
+        .EUt(GTValues.VH[GTValues.LV]);
 
     greg.forge_hammer('crush_slag')
         .itemInputs('thermal:slag')
@@ -126,7 +126,7 @@ ServerEvents.recipes(event => {
         .itemInputs('pointblank:ammo357')
         .chancedOutput('gtceu:lead_dust', 1250, 0)
         .chancedOutput('minecraft:gunpowder', 1250, 0)
-        .duration(256)
+        .duration(32)
         .EUt(GTValues.V[GTValues.ULV]);
 
     // =======================================================
@@ -159,7 +159,7 @@ ServerEvents.recipes(event => {
             'gtceu:small_silver_dust'
         )
         .duration(256)
-        .EUt(GTValues.VH[GTValues.LV]);
+        .EUt(GTValues.V[GTValues.ULV]);
 
     // =======================================================
     //                   alloy smelter recipes
@@ -169,7 +169,7 @@ ServerEvents.recipes(event => {
         .itemInputs('gtceu:rubber_dust')
         .notConsumable('gtceu:ball_casting_mold')
         .itemOutputs('thermal:cured_rubber')
-        .duration(160)
+        .duration(128)
         .EUt(GTValues.VH[GTValues.LV]);
 
     // =======================================================

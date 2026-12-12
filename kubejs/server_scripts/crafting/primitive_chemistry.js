@@ -2,8 +2,10 @@ ServerEvents.recipes(event => {
     const greg = event.recipes.gtceu;
 
     greg.primitive_chemical_reactor('caco3_to_quicklime')
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .itemInputs(
-            '#bloom_arti:charcoal_fuels', 
             'gtceu:calcium_carbonate_dust'
         )
         .itemOutputs('gtceu:quicklime_dust')
@@ -13,8 +15,10 @@ ServerEvents.recipes(event => {
         .duration(600);
 
     greg.primitive_chemical_reactor('calcium_oxide_to_calcium_hydroxide')
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .itemInputs(
-            '#bloom_arti:charcoal_fuels', 
             'gtceu:quicklime_dust'
         )
         .inputFluids(
@@ -24,8 +28,10 @@ ServerEvents.recipes(event => {
         .duration(600);
 
     greg.primitive_chemical_reactor('gypsum_to_calcium_sulfide')
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .itemInputs(
-            '#bloom_arti:charcoal_fuels', 
             '2x gtceu:charcoal_dust',
             'gtceu:gypsum_dust'
         )
@@ -36,8 +42,10 @@ ServerEvents.recipes(event => {
         .duration(600);
 
     greg.primitive_chemical_reactor('calcium_sulfide_to_calcium_hydroxide')
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .itemInputs(
-            '#bloom_arti:charcoal_fuels', 
             'gtceu:calcium_sulfide_dust'
         )
         .inputFluids(
@@ -50,8 +58,10 @@ ServerEvents.recipes(event => {
         .duration(600);
 
     greg.primitive_chemical_reactor('gypsum_calcium_sulfide_reduction')
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .itemInputs(
-            '4x #bloom_arti:charcoal_fuels', 
             '3x gtceu:gypsum_dust',
             'gtceu:calcium_sulfide_dust'
         )
@@ -64,9 +74,9 @@ ServerEvents.recipes(event => {
         .duration(2400);
 
     greg.primitive_chemical_reactor('claus_process')
-        .itemInputs(
-            '2x #bloom_arti:charcoal_fuels'
-        )
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .inputFluids(
             Fluid.of('gtceu:hydrogen_sulfide', 2000),
             Fluid.of('gtceu:sulfur_dioxide', 1000)
@@ -77,66 +87,11 @@ ServerEvents.recipes(event => {
         )
         .duration(1200);
 
-    greg.primitive_chemical_reactor('boudouard_reaction')
-        .itemInputs(
-            '#bloom_arti:charcoal_fuels', 
-            'gtceu:charcoal_dust'
-        )
-        .inputFluids(
-            Fluid.of('gtceu:carbon_dioxide', 1000)
-        )
-        .outputFluids(
-            Fluid.of('gtceu:carbon_monoxide', 2000),
-        )
-        .duration(600);
-
-    greg.primitive_chemical_reactor('water_gas_shift_reaction')
-        .itemInputs(
-            '4x #bloom_arti:charcoal_fuels'
-        )
-        .notConsumable('gtceu:iron_dust')
-        .inputFluids(
-            Fluid.of('gtceu:carbon_monoxide', 1000),
-            Fluid.of('minecraft:water', 1000)
-        )
-        .outputFluids(
-            Fluid.of('gtceu:carbon_dioxide', 1000),
-            Fluid.of('gtceu:hydrogen', 2000)
-        )
-        .duration(2400);
-
-    greg.primitive_chemical_reactor('methanol_from_carbon_monoxide')
-        .itemInputs(
-            '4x #bloom_arti:charcoal_fuels'
-        )
-        .notConsumable('gtceu:copper_dust')
-        .inputFluids(
-            Fluid.of('gtceu:carbon_monoxide', 1000),
-            Fluid.of('gtceu:hydrogen', 4000)
-        )
-        .outputFluids(
-            Fluid.of('gtceu:methanol', 1000)
-        )
-        .duration(2400);
-
-    greg.primitive_chemical_reactor('methanol_from_carbon_dioxide')
-        .itemInputs(
-            '4x #bloom_arti:charcoal_fuels'
-        )
-        .notConsumable('gtceu:copper_dust')
-        .inputFluids(
-            Fluid.of('gtceu:carbon_dioxide', 1000),
-            Fluid.of('gtceu:hydrogen', 6000)
-        )
-        .outputFluids(
-            Fluid.of('gtceu:methanol', 1000),
-            Fluid.of('minecraft:water', 1000)
-        )
-        .duration(2400);
-
     greg.primitive_chemical_reactor('silver_oxide_decomposition')
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .itemInputs(
-            '#bloom_arti:charcoal_fuels',
             'gtceu:silver_oxide_dust'
         )
         .itemOutputs('2x gtceu:silver_dust')
@@ -146,9 +101,9 @@ ServerEvents.recipes(event => {
         .duration(600);
 
     greg.primitive_chemical_reactor('methanol_to_formaldehyde')
-        .itemInputs(
-            '#bloom_arti:charcoal_fuels'
-        )
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .notConsumable('gtceu:silver_dust')
         .inputFluids(
             Fluid.of('gtceu:methanol', 1000),
@@ -161,12 +116,12 @@ ServerEvents.recipes(event => {
         .duration(600);
 
     greg.primitive_chemical_reactor('bakelite_synthesis_ingot')
-        .itemInputs(
-            '4x #bloom_arti:charcoal_fuels'
-        )
+        .perTick(true)
+        .inputFluids(Fluid.of('gtceu:steam', 16))
+        .perTick(false)
         .notConsumable('gtceu:ingot_casting_mold')
         .inputFluids(
-            Fluid.of('gtceu:creosote', 4000),
+            Fluid.of('gtceu:phenol', 1000),
             Fluid.of('gtceu:formaldehyde', 1000)
         )
         .itemOutputs('7x gtceu:bakelite_ingot')
